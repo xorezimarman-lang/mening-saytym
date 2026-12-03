@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Дастархан — Ұлттық ас рецептері</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Сәндік фон элементтері -->
+  <div class="ambient-orb orb-1" aria-hidden="true"></div>
+  <div class="ambient-orb orb-2" aria-hidden="true"></div>
+
+  <!-- Навигация -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#" class="brand">
+        <span class="brand-ornament" aria-hidden="true">❖</span>
+        <span class="brand-text">
+          <strong>Дастархан</strong>
+          <small>Ұлттық асхана</small>
+        </span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#recipes">Рецептер</a>
+        <a href="#features">Мүмкіндіктер</a>
+      </nav>
+
+      <div class="nav-actions" style="display:flex; gap:10px; align-items:center;">
+  <button type="button" id="themeToggleBtn" class="theme-toggle-btn">🥩 Стейк режимі</button>
+  <span class="recipe-counter" id="recipeCountBadge">7 рецепт</span>
+</div>
+        <span class="recipe-counter" id="recipeCountBadge">6 рецепт</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Басты бөлім (Hero) -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-content reveal">
+        <div class="eyebrow">
+          <span class="dot"></span>
+          Ата-баба мұрасы · Заманауи ыңғайлылық
+        </div>
+        <h1>
+          Берекелі <span class="gradient-text">Дастархан</span> — ұлттық ас дәмі
+        </h1>
+        <p class="hero-desc">
+          Бешбармақ, баурсақ, қуырдақ және басқа да дәстүрлі тағамдардың тексерілген рецептері.
+          Қолыңыздағы ингредиентпен іздеңіз және порция санына қарай мөлшерді автоматты есептеңіз.
+        </p>
+
+        <!-- Іздеу және сүзгі панелі -->
+        <div class="search-panel" id="recipes">
+          <div class="search-box">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8" />
+              <path d="m21 21-4.35-4.35" />
+            </svg>
+            <input
+              type="text"
+              id="ingredientSearch"
+              placeholder="Ингредиент немесе тағам іздеу (мыс: ет, ұн, картоп, баурсақ)..."
+              autocomplete="off"
+            />
+            <button type="button" id="clearSearchBtn" class="clear-btn hidden" title="Тазарту">✕</button>
+          </div>
+
+          <div class="popular-tags" id="popularTags">
+            <span class="tags-label">Жиі ізделеді:</span>
+            <button type="button" class="tag-chip" data-query="ет">ет</button>
+            <button type="button" class="tag-chip" data-query="ұн">ұн</button>
+            <button type="button" class="tag-chip" data-query="картоп">картоп</button>
+            <button type="button" class="tag-chip" data-query="бауыр">бауыр</button>
+            <button type="button" class="tag-chip" data-query="сүт">сүт</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Визуалды оң жақ карточка -->
+      <div class="hero-showcase reveal">
+        <div class="showcase-card">
+          <div class="showcase-badge">Күннің тағамы</div>
+          <img
+            src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=900&q=80"
+            alt="Ұлттық ет тағамы"
+            class="showcase-img"
+          />
+          <div class="showcase-caption">
+            <div>
+              <h3>Қазақша Бешбармақ</h3>
+              <p>Жұқа жайылған қамыр, қазы-қарта және хош иісті сорпа</p>
+            </div>
+            <button type="button" class="btn-primary btn-sm" id="openFeaturedBtn">
+              Калькуляторды ашу →
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+<!-- Ұлттық қошқармүйіз ою-өрнек бөлгіш -->
+<div class="ornament-divider" aria-hidden="true">
+  <span class="ornament-line"></span>
+  <svg class="ornament-svg" viewBox="0 0 180 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <!-- Орталық қошқармүйіз өрнегі -->
+    <path
+      d="M90 16C90 9.5 84.5 5 78 5C72.5 5 68.5 9 68.5 14C68.5 18 71.5 21 75.5 21C78.8 21 81.2 18.6 81.2 15.6C81.2 13.4 79.5 11.8 77.4 11.8C75.8 11.8 74.6 13 74.6 14.5"
+      stroke="currentColor"
+      stroke-width="1.8"
+      stroke-linecap="round"
+    />
+    <path
+      d="M90 16C90 9.5 95.5 5 102 5C107.5 5 111.5 9 111.5 14C111.5 18 108.5 21 104.5 21C101.2 21 98.8 18.6 98.8 15.6C98.8 13.4 100.5 11.8 102.6 11.8C104.2 11.8 105.4 13 105.4 14.5"
+      stroke="currentColor"
+      stroke-width="1.8"
+      stroke-linecap="round"
+    />
+    <!-- Сол және оң жақ қосымша иірімдер -->
+    <path
+      d="M64 16H24C19.5 16 16 12.5 16 8C16 5.8 17.8 4 20 4C21.8 4 23.2 5.4 23.2 7.2C23.2 8.5 22.2 9.5 20.9 9.5"
+      stroke="currentColor"
+      stroke-width="1.6"
+      stroke-linecap="round"
+    />
+    <path
+      d="M116 16H156C160.5 16 164 12.5 164 8C164 5.8 162.2 4 160 4C158.2 4 156.8 5.4 156.8 7.2C156.8 8.5 157.8 9.5 159.1 9.5"
+      stroke="currentColor"
+      stroke-width="1.6"
+      stroke-linecap="round"
+    />
+    <!-- Ромб / түйін акцент -->
+    <path
+      d="M90 23L94 27L90 31L86 27L90 23Z"
+      fill="currentColor"
+    />
+  </svg>
+  <span class="ornament-line"></span>
+</div>
+  <!-- Санаттар және Рецептер каталогі -->
+  <main class="catalog-section">
+    <div class="container">
+      <div class="catalog-header reveal">
+        <div>
+          <h2>Тағамдар рецептері</h2>
+          <p id="resultsInfo" class="results-info">Барлық ұлттық тағамдар көрсетілуде</p>
+        </div>
+
+        <div class="category-tabs" id="categoryTabs" role="tablist">
+          <button type="button" class="cat-btn active" data-category="all">Барлығы</button>
+          <button type="button" class="cat-btn" data-category="Негізгі ас">Негізгі ас</button>
+          <button type="button" class="cat-btn" data-category="Қамыр & Тәтті">Қамыр & Тәтті</button>
+          <button type="button" class="cat-btn" data-category="Сорпа & Көже">Сорпа & Көже</button>
+        </div>
+      </div>
+
+      <!-- Карточкалар торы -->
+      <div class="recipes-grid" id="recipesGrid"></div>
+
+      <!-- Ештеңе табылмаған жағдайда -->
+      <div class="empty-state hidden" id="emptyState">
+        <div class="empty-icon">🥣</div>
+        <h3>Сұраныс бойынша рецепт табылмады</h3>
+        <p>Басқа ингредиент теріп көріңіз немесе сүзгіні бастапқы қалпына келтіріңіз.</p>
+        <button type="button" class="btn-secondary" id="resetFiltersBtn">Барлық рецептті көрсету</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- Артықшылықтар бөлімі -->
+  <section class="features-section" id="features">
+    <div class="container">
+      <div class="features-grid">
+        <div class="feature-card reveal">
+          <div class="feature-num">01</div>
+          <h3>Ақылды ингредиент іздеу</h3>
+          <p>Үйде қандай өнім бар екенін жазыңыз — жүйе сол ингредиент кіретін тағамдарды тауып береді.</p>
+        </div>
+        <div class="feature-card reveal">
+          <div class="feature-num">02</div>
+          <h3>Автоматты порция калькуляторы</h3>
+          <p>Қонақ саны өзгерді ме? Порцияны 1-ден 20-ға дейін реттеңіз, барлық өлшем лезде есептеледі.</p>
+        </div>
+        <div class="feature-card reveal">
+          <div class="feature-num">03</div>
+          <h3>Нақты дайындау қадамдары</h3>
+          <p>Әр тағамның уақыты, күрделілігі және рет-ретімен жазылған дайындау тәсілі бір жерде.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Рецепт және Порция Калькуляторы Модальды Терезесі -->
+  <div class="modal-backdrop hidden" id="recipeModal" aria-hidden="true">
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button type="button" class="modal-close" id="closeModalBtn" aria-label="Жабу">✕</button>
+
+      <div class="modal-hero">
+        <img id="modalImg" src="" alt="" />
+        <div class="modal-hero-overlay">
+          <span class="modal-category" id="modalCategory"></span>
+          <h2 id="modalTitle"></h2>
+          <div class="modal-meta">
+            <span id="modalTime"></span>
+            <span>•</span>
+            <span id="modalDifficulty"></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-body">
+        <p class="modal-desc" id="modalDesc"></p>
+
+        <!-- Порция калькуляторы -->
+        <div class="calculator-box">
+          <div class="calc-header">
+            <div>
+              <h3>Порция калькуляторы</h3>
+              <p>Порция санын өзгертсеңіз, ингредиент мөлшері автоматты өзгереді</p>
+            </div>
+            <div class="portion-stepper">
+              <button type="button" id="decreasePortion" class="step-btn" aria-label="Азайту">−</button>
+              <div class="portion-display">
+                <input type="number" id="portionInput" min="1" max="50" value="4" />
+                <span>порция</span>
+              </div>
+              <button type="button" id="increasePortion" class="step-btn" aria-label="Көбейту">+</button>
+            </div>
+          </div>
+
+          <ul class="ingredients-list" id="ingredientsList"></ul>
+        </div>
+
+        <!-- Дайындау қадамдары -->
+        <div class="steps-box">
+          <h3>Дайындалу жолы</h3>
+          <ol class="steps-list" id="stepsList"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+<!-- Қонақтардың пікірлері (Отзывтар) -->
+  <section class="reviews-section" id="reviews">
+    <div class="container">
+      <div class="reviews-header reveal">
+        <div>
+          <span class="eyebrow"><span class="dot"></span> Дастархан қонақтарынан</span>
+          <h2>Пікірлер мен алғыс</h2>
+        </div>
+        <p class="results-info" id="reviewsCountText">Пікірлер жүктелуде...</p>
+      </div>
+
+      <div class="reviews-layout">
+        <!-- Пікір қалдыру формасы -->
+        <form class="review-form-card reveal" id="reviewForm">
+          <h3>Пікір қалдыру</h3>
+          <p class="form-sub">Тағамның дәмі немесе рецепт туралы ойыңызбен бөлісіңіз</p>
+
+          <div class="form-group">
+            <label for="reviewerName">Аты-жөніңіз</label>
+            <input
+              type="text"
+              id="reviewerName"
+              placeholder="Мысалы: Айдана"
+              maxlength="40"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="reviewDish">Қай тағам туралы?</label>
+            <select id="reviewDish">
+              <option value="Жалпы дастархан">Жалпы дастархан</option>
+              <option value="Қазақша Бешбармақ">Қазақша Бешбармақ</option>
+              <option value="Үлпілдек Баурсақ">Үлпілдек Баурсақ</option>
+              <option value="Дәстүрлі Қуырдақ">Дәстүрлі Қуырдақ</option>
+              <option value="Наурыз Көже">Наурыз Көже</option>
+              <option value="Жұқа Шелпек">Жұқа Шелпек</option>
+              <option value="Кеспе Көже (Сорпа)">Кеспе Көже (Сорпа)</option>
+              <option value="Жылқы етінен Стейк (Қазақша Гриль)">Жылқы етінен Стейк (Қазақша Гриль)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Бағасы</label>
+            <div class="rating-picker" id="ratingPicker" role="radiogroup" aria-label="Бағалау">
+              <button type="button" class="star-btn active" data-rating="1" aria-label="1 жұлдыз">★</button>
+              <button type="button" class="star-btn active" data-rating="2" aria-label="2 жұлдыз">★</button>
+              <button type="button" class="star-btn active" data-rating="3" aria-label="3 жұлдыз">★</button>
+              <button type="button" class="star-btn active" data-rating="4" aria-label="4 жұлдыз">★</button>
+              <button type="button" class="star-btn active" data-rating="5" aria-label="5 жұлдыз">★</button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="reviewText">Пікіріңіз</label>
+            <textarea
+              id="reviewText"
+              rows="3"
+              placeholder="Порция калькуляторы ыңғайлы екен, баурсақ өте дәмді шықты..."
+              maxlength="320"
+              required
+            ></textarea>
+          </div>
+
+          <button type="submit" class="btn-primary review-submit-btn">Пікірді жариялау</button>
+        </form>
+
+        <!-- Пікірлер тізімі -->
+        <div class="reviews-list" id="reviewsList"></div>
+      </div>
+    </div>
+  </section>
+  <!-- Футер -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="brand">
+        <span class="brand-ornament">❖</span>
+        <span><strong>Дастархан</strong> — Ұлттық ас рецептері</span>
+      </div>
+      <p>Дәстүр мен заманауи технология үйлесімі · 2026</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
